@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light dark;
+  --background: #f2f4f7; --surface: #fff; --line: #e3e7ed;
+  --ink: #0e1726; --ink2: #3d4654; --muted: #5a6474;
+  --me: #2456d6; --co: #e9a23b; --co-edge: #b66d08; --co-line: #c98013;
+  --on-me: #fff; --on-co: #1b1405;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b0e13; --surface: #161b23; --line: #242b36;
+    --ink: #f3f5f8; --ink2: #c3cad4; --muted: #9aa4b2;
+    --me: #3a6ae0; --co: #d08e2b; --co-edge: #c98013; --co-line: #d99a35;
+    --on-co: #0b0e13;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--background); color: var(--ink);
+  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; align-items: center; justify-content: space-between; padding-top: 1.25rem; }
+header a, footer a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink2); text-decoration: none; }
+header .name { color: var(--ink); font-weight: 700; font-size: 1.125rem; }
+header a:hover, footer a:hover { text-decoration: underline; }
+main { padding-top: 2rem; padding-bottom: 3rem; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2.5rem 0 .5rem; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.25rem; }
+li { margin-bottom: .4rem; }
+main a { color: var(--ink); text-underline-offset: .2em; }
+.lead { font-size: 1.2rem; color: var(--ink2); }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; margin: 1.5rem 0; }
+.card > :last-child { margin-bottom: 0; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .375rem; margin: 0 0 .75rem; }
+.week span { display: grid; place-items: center; height: 3rem; border-radius: .625rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.week .me { background: var(--me); color: var(--on-me); }
+.week .co { background: var(--co); color: var(--on-co); border: 1px solid var(--co-edge); }
+.week .plan-me { border: 2px solid var(--me); }
+.week .plan-co { border: 2px solid var(--co-line); }
+footer { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: center; border-top: 1px solid var(--line); padding-top: .75rem; padding-bottom: 2rem; color: var(--muted); font-size: .9375rem; }
